@@ -3,7 +3,7 @@ import { Github, Linkedin, Twitter, Facebook, Music, Instagram, X, ChevronUp } f
 
 const articles = [
   {
-    title: "Digitizing the World’s Most Urgent Clipboard: Why Health Care’s Most Important Paperwork Still Feels Like a Draft",
+    title: "Digitizing the World’s Most Vital Clipboard: Why Health Care’s Most Important Paperwork Still Feels Like a Draft",
     date: "November 14, 2026",
     paragraphs: [
       "I will admit that my recent experience with Epic has left me more curious than I expected, mostly because of a contrast I keep turning over. The software that holds together some of the most respected hospitals in the country is remarkably sophisticated in some places and surprisingly outdated in others, and the outdated parts tend to sit right where the most vital form of administration in health care happens: the moment a person's information is first collected. That is the part that interests me most, because intake is not paperwork in the ordinary sense; it is the information a care team will lean on when something goes wrong, and I find myself wondering how well it would hold up in exactly the kind of emergency it exists for.",
