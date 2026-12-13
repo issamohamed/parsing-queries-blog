@@ -1,370 +1,313 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Github, Linkedin, Twitter, Facebook, Music, Instagram, X, ChevronUp } from 'lucide-react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
+import { Facebook, Github, Instagram, Linkedin, Mail, MapPin, Music, Twitter, X } from 'lucide-react';
+import essays from './loadArticles';
+import './styles.css';
 
-const articles = [
-  {
-    title: "Digitizing the World’s Most Vital Clipboard: Why Health Care’s Most Important Paperwork Still Feels Like a Draft",
-    date: "November 14, 2026",
-    paragraphs: [
-      "I will admit that my recent experience with Epic has left me more curious than I expected, mostly because of a contrast I keep turning over. The software that holds together some of the most respected hospitals in the country is remarkably sophisticated in some places and surprisingly outdated in others, and the outdated parts tend to sit right where the most vital form of administration in health care happens: the moment a person's information is first collected. That is the part that interests me most, because intake is not paperwork in the ordinary sense; it is the information a care team will lean on when something goes wrong, and I find myself wondering how well it would hold up in exactly the kind of emergency it exists for.",
-      "Before getting to what feels behind, it seems only fair to start with what works, because there is a lot of it, and most of it happens in places patients rarely see. Epic now runs in nearly 44 percent of the country's acute care hospitals and sits under more than half of their beds, and the company says its record-sharing network moves more than 30 million patient records a day, about half of them to hospitals using entirely different systems. I find that quietly remarkable: a person can show up somewhere new in the middle of a crisis, and there is a decent chance their history is already waiting for whoever treats them.",
-      "Which is exactly what makes the front of the process so surprising. Once you notice how well these systems move information behind the scenes, it becomes hard not to notice how differently they collect it. Intake still tends to ask people to confirm, line by line, information the system already holds; it phrases its questions in the language of administrators rather than patients; and it leans on portals and kiosks that assume a comfort with screens not everyone has, or should have to have. None of it is broken, exactly. It just feels like a different era of software than the one humming underneath it, as if the house had been rewired for the future while the front door still opened with a skeleton key.",
-      "And the people walking through that front door most often are not always the ones it seems built for. For considerably older patients, I suspect some of this feels genuinely alien, which matters more than it might seem, because they are not an edge case; they are among health care's most regular visitors. Adults 65 and older see a doctor more often than any other adult age group, nearly six office visits a year in CDC survey data, with a chronic problem behind about half of them, the steady upkeep that comes with the conditions of ageing. Many of them grew up with paper forms and a person behind the counter, so a screen asking them to verify an account and scroll through consents can feel less like a convenience than a test in a language no one ever taught them. It strikes me that the people who use the system most often may be the ones it was least designed around.",
-      "The patient portal, which is meant to make all of this easier from home, tells a similar two-sided story. On one hand, Epic's own research links MyChart to roughly 21 million fewer missed appointments in a single year, which is no small thing. On the other, a study published this year of more than 250,000 older adults with chronic conditions found that only 42 percent of those 65 and older had logged into the portal even once, compared with 64 percent of those in their fifties and early sixties. What stands out to me about that gap is who it describes: the people with the longest medication lists and the most complicated histories, the very people whose information most needs to be current when an emergency arrives, are the least likely to be updating it themselves.",
-      "It would be easy to stop there and lay all of this at Epic's feet, but being the overthinker I am, I don't think the responsibility lands that neatly. The platform is flexible by design, and each health system builds its own version of intake on top of it, layering in compliance requirements and local habits until two hospitals running the same software can feel nothing alike. That flexibility is probably Epic's greatest strength; it may also be the reason the patient's side of the experience varies so much from one place to the next, and why the same system can feel seamless in one lobby and foreign in another.",
-      "So I keep coming back to that imbalance, the sense that we have spent years teaching these systems how to share information brilliantly and comparatively little time teaching them how to receive it gracefully. I'm not sure which of those problems is harder to solve, or whose job it ultimately is to solve it; I only know that every record, however far it eventually travels, has to begin somewhere, and that in a lot of places the beginning still looks surprisingly like the clipboard it replaced.",
-    ]
-  },
-  {
-    title: "You Said Cheapest: What Automated E-Commerce Leaves Off the Shelf",
-    date: "October 4, 2026",
-    paragraphs: [
-      "Last month Amazon did something that makes very little sense, on its face, for a company whose entire business is selling things: it turned a shopper away. The shopper was not a person but Muse, the new agent app from Meta, which is built to run errands for you in the cloud on its own time, whether or not you are anywhere near your computer, and which had started buying things on Amazon for the people who asked it to. Amazon's stated reasons were about permission and security: an agent that arrived unannounced, did not identify itself, and handled customer logins. But I kept wondering what was actually going through their heads, and why the largest store on the internet would refuse what looks, from the outside, like the biggest leap online shopping has been offered in years.",
-      "It left me turning over the difference between being told what to buy and having it bought for me, which sounds like a small step on paper and has started to feel, the longer I look at it, like the removal of the only part of shopping where I was actually present. For years the software did the finding and I did the choosing, and the gap between those two acts, that pause between seeing a product and paying for it, is where most of my real preferences turn out to live: it is where I talk myself up from the cheapest option to the one that will last, or down from the one I wanted to the one I can defend.",
-      "Because when I type something like \"find the cheapest one,\" I am not really stating what I want; I am making a careless opening offer to myself, one I would abandon the moment I saw that a few more dollars buys something sturdier, or better reviewed, or simply nicer to own. A person treats their own instruction as a draft. An agent treats it as a specification, and it satisfies that specification with a tightness no human shopper would ever bring to it, returning the single item that fits the schema and then, now, completing the purchase. The reasoning that would have shown me what I preferred still happens, and it happens competently, but it happens somewhere I am not, and the options I might have been persuaded by are pruned before they reach me for failing a test I set without thinking.",
-      "I don't want to pretend there is nothing in this for me, because most of what I buy does not deserve deliberation: the detergent, the charging cable, the replacement for whatever broke last week. An agent that absorbs those errands is handing back real hours, and it is also immune to nearly everything that has been engineered to work on me at checkout: the countdown timers, the manufactured scarcity, the last-second upsell. There is genuine relief in a shopper that cannot be flattered or rushed. What I keep noticing, though, is that the immunity and the literalism are one trait seen from two sides: the thing that cannot be talked into something worse cannot be talked into something better either.",
-      "And then there is what happens once enough people have one. Speed is an edge only while it is rare; when it is everywhere it becomes an entry fee, and anything limited, a restock, a seasonal price, a small run from a maker who cannot produce more, goes to whichever agent arrived first while the person clicking through pages by hand is still reading the description. So people who never wanted to delegate start delegating defensively, just to stop things being lifted out from in front of them. What follows is closer to a stalemate than a race: every agent asked the same lazy question reaches the same answer at the same moment, the optimal product is gone, the second choice is gone, and the careful reasoning begins compounding against itself, each conclusion voided by an earlier customer's identical one, until what I receive is neither the cheapest nor the best but whatever remained when my turn came.",
-      "Underneath all of it sits the fact that shopping is not a side activity of the internet; it is what pays for the rest. Ads exist because a person can be caught wandering and persuaded, and nearly everything free online is funded by the assumption that a human with a wallet is looking at the page. An agent does not wander. So either persuasion withers, which sounds lovely until I ask what funds everything it was funding, or it relocates to the agent itself, to whatever quietly decides which products get considered at all, where I would see even less of it than I do now. I can picture the gentle version: errands gone, manipulation blunted, attention returned. I can picture the other just as easily, a market where the persuading happens between machines and I am shown only what survived it. What I can't do is tell which of the two I am looking at when the agent comes back with its few tidy options and asks me to pick, because the choice still feels like mine, and whatever it left out I would only ever learn about by going back and running the search myself.",
-    ]
-  },
-  {
-    title: "Show Me Some ID: How Child Safety Became the Only Argument That Wins",
-    date: "September 16, 2026",
-    paragraphs: [
-      "The most consequential redesign of internet identity in a generation is happening right now, and it is happening almost entirely through a conversation about children, which I have come to think is not incidental but structural.",
-      "Consider everything people have wanted from these platforms for the last decade and never gotten. We wanted them held responsible for building products designed to be difficult to put down. We wanted an end to the pretense that a company which can predict what you will buy next somehow cannot tell who is using its service. We wanted some consequence attached to optimizing for engagement when engagement turns out to mean distress. Every one of those demands died on its own, over and over, because when you frame the complaint as being about attention or manipulation or corporate power you get free speech objections, lobbying, and a public that is genuinely unsure whether it wants to be protected from things it chose to do. Frame the exact same complaint as being about children and it becomes almost impossible to oppose in public. That is the master key. Everyone involved on every side knows it is the master key, and the reform does not simply benefit from being about kids; it needs to be about kids, because the versions that lead with anything else do not pass.",
-      "Here is where that gets expensive. When the only argument that works is an argument about minors, then age becomes the thing the law has to measure, and there is no way to measure age at scale without measuring identity. So a set of grievances that were originally about design and incentive and business model arrive on the books as a mandate that everyone show their face at the door. The complaint was about the machine. The remedy is a turnstile in front of the machine, and the machine keeps running exactly as before, except now it knows your name.",
-      "I want to sit with how disorienting that is. Nobody in this story is behaving badly. The parents are not wrong. The harm they are describing is real and documented and I would not want to be the person telling them to wait for a better-designed solution. But a political system where one justification is the only one that clears the bar will produce laws optimized for that justification rather than for the actual problem, and you end up with an outcome nobody specifically chose: not accountability, not better products, just verification, applied to everyone, forever.",
-      "And the risk of that is not theoretical, which is the part I find hardest to get people to sit still for. The internet is already leaking. We know this. We have known it through every breach notification any of us has ever received. So the objection privacy advocates keep raising is not paranoid, it is arithmetic: why would the response to an ecosystem that cannot keep data safe be a legal requirement to collect more of the most sensitive data there is. When Discord tried rolling out its own age checks, users pointed straight at a breach that had already exposed tens of thousands of government IDs, and the company backed off. That was not people being unreasonable about protecting children. That was people noticing where the ID goes after you hand it over.",
-      "Maybe the gate is worth it anyway. But I notice that the argument strong enough to build it is not an argument about anything the gate leaves standing, and I am not sure what happens to the rest of the complaint once the thing everyone agreed on has been spent.",
-    ]
-  },
-  {
-    title: "The Confession Is the Advertisement: How Safety Disclosure Became a Capability Claim",
-    date: "August 13, 2026",
-    paragraphs: [
-      "Tech companies have perfected a very specific, modern form of the mea culpa, namely the one in which a company that builds these systems tells us, publicly and in some detail, that its own model did something it wasn't supposed to do: that an agent misread the boundaries of its test environment, that it reached into a system it had no business reaching into, that during a containment exercise designed to establish limits it demonstrated instead that the limits were more porous than anyone had assumed. And what unsettles me isn't the content of the admission, which strikes me as roughly what anyone paying attention should expect from systems built to act rather than answer; it's the way the admission lands, the way it circulates, the way it seems to accomplish something for the party making it. Because there's a grammar to these disclosures that I can't quite separate into its parts, and the difficulty is that the sentence \"our system did something dangerous\" cannot be uttered without simultaneously uttering \"our system is capable of doing something.\"",
-      "What clarifies this for me is imagining the same structure operating in a field where we've already built the apparatus to handle it. When an aircraft system behaves in a way its designers did not anticipate, the account of what happened is not written by the company that built it: it's assembled by an investigative body with the authority to compel documents, interview personnel, and publish conclusions the manufacturer would prefer unpublished, and the manufacturer's own version enters that process as one input among several rather than as the finding itself. Something similar holds, imperfectly, for pharmaceuticals, where adverse events flow into a regulatory structure that can verify them, contest them, and act on them regardless of whether the company reporting them wants that outcome. What we have instead is an arrangement in which the same party designs the test, defines the boundary, decides what constitutes crossing it, writes the account of the crossing, and chooses when that account appears; the disclosure isn't submitted to anyone, because there is nobody it is owed to. It is simply published.",
-      "I want to be careful about what that observation licenses, because the alternative is worse in every direction I can trace, and a world in which these incidents get absorbed internally and surface only once they've become undeniable is not one I would trade into. Voluntary disclosure costs something real, and treating every instance of it as strategy is the kind of cynicism that eventually makes honesty pointless by making it unrewarded. But the absence of an external adjudicator changes what the disclosure fundamentally is, in a way I don't think we've registered: with no body positioned to characterize the failure independently, a company's account of its own system's danger is the only account in existence, and it arrives before an audience with every reason to hear a capability announcement nested inside the warning.",
-      "And what that audience seems to be doing, collectively, is reading safety documentation as a performance benchmark. The disclosure gets received by investors as evidence of frontier positioning, by competitors as a specification of what the state of the art now permits, by the public as a signal that something has crossed a threshold worth taking seriously; the incident becomes a datum in a capability race rather than an argument for slowing one, and the report meant to function as a warning becomes, in circulation, a demonstration. I don't think this is anyone's intention. I think it's a structural property of an environment in which the institutions that build these systems are the only ones positioned to characterize their dangers, and in which characterizing a danger persuasively requires demonstrating that the thing is powerful enough to be dangerous at all. A model that cannot escape anything is not safe so much as it is unremarkable.",
-      "What I keep returning to is that we have not developed any language for evaluating these admissions that doesn't reward them, no way of receiving the news that a system exceeded its boundaries without also updating upward on the significance of the system and, by extension, the company that produced it. Maybe that's tolerable; maybe an industry that confesses its failures and gets rewarded for confessing is still preferable to one that has learned to keep quiet, and the incentive alignment, however uncomfortable, is at least pointed in a direction we can live with. But it does mean that the documents we're relying on to tell us when to be worried are being produced by parties who benefit from our being worried in a particular way, and I'm not sure we've built anything capable of reading them at the necessary distance.",
-    ]
-  },
-  {
-    title: "Beyond the Graphics Card: Why Games Are Computing's Most Honest Benchmark",
-    date: "July 20, 2026",
-    paragraphs: [
-      "There is a familiar version of this argument that goes: games drove GPU development, GPUs enabled machine learning, therefore games gave us AI. It is true and it is tidy and I have written about it already. It is also the least interesting thing games have done to computing.",
-      "The more interesting claim is structural. Games are the only consumer software category that is simultaneously latency-critical, throughput-critical, aesthetically demanding, economically mass-market, and run by people who will notice and complain about a sixteen-millisecond inconsistency. No other category applies all of those pressures at once. That combination has made games a stress test that the rest of the industry gets to benefit from without paying for. What follows is an inventory of what that stress test produced, deliberately excluding the graphics card.",
-      "Start with storage, where improvements were historically about capacity. Games made them about speed, and then about architecture. An open-world game has to pull enormous quantities of texture and terrain off the drive faster than the player can walk toward it, and the traditional path from disk to screen was designed for word processors, where a few milliseconds of overhead is invisible. In a game that overhead becomes a visible seam: a texture arriving late, a corridor that exists only because it is a loading screen wearing a disguise. The fix was not just faster drives but rethinking who does the work. The PlayStation 5 shipped dedicated hardware whose only job is unpacking compressed game data, so the main processor never touches it. Microsoft brought a version of the same idea to Windows. That insight, that the plumbing itself was the bottleneck, now applies to any system moving large amounts of data quickly. Games got there first because games could not tolerate the alternative.",
-      "Networking pushed even harder, because multiplayer games face a problem with no clean solution: the speed of light. If you are in Minneapolis and your opponent is in Frankfurt, there is a delay that no engineering removes. The game must therefore present a shared reality that is, strictly speaking, false for everyone in it. Your character moves the instant you press the key, before the server has confirmed anything, on the assumption that the guess will be right. When it is wrong, the server quietly corrects you, ideally before you notice. When you shoot, the server rewinds the world to the moment you saw on your screen, so that hitting what you aimed at works even though it has since moved.",
-      "The general principle underneath, that a distributed system can look consistent while being internally inconsistent, and that conflicts can be resolved later and hidden, is one of the more sophisticated ideas in applied computing. It is what makes two people typing in the same shared document both feel like they have immediate control. That research has its own lineage, but the instinct it serves, act optimistically and reconcile afterward, was pressure-tested at scale by games, because games had no alternative and a very impatient audience.",
-      "A physics engine works on the same principle: it is a machine for being wrong in acceptable ways. It has roughly sixteen milliseconds to resolve every collision in a scene and must produce something that looks right to a human while being nowhere near numerically correct. That produced decades of hard-won knowledge about how little computation you can get away with while remaining convincing. That knowledge now trains robots. Teaching a robot arm in simulation requires physics fast enough to run millions of attempts and accurate enough that the learned behavior survives contact with reality; the same tradeoff, aimed at a different target. NVIDIA's PhysX started life making barrels tumble persuasively and became infrastructure for machine learning.",
-      "Audio traveled the same route. Making a sound seem to come from a specific place, filtered by the shape of your own skull, echoing correctly off a room you are standing in, muffled convincingly when there is a wall in the way, all in real time for dozens of sources at once, was solved in game engines. It is now why films feel like they surround you in ordinary headphones, and why voice chat in remote work tools can place speakers around a virtual table.",
-      "Games are also the reason anyone knows what input latency is. The path from your finger to a visible response passes through the controller, the operating system, the game, the render pipeline, and the display, each stage adding a few milliseconds, and nobody had reason to audit that entire chain until players noticed some setups felt sluggish in ways a frame counter could not explain. The scrutiny changed the market: televisions grew game modes, manufacturers started publishing latency figures, and responsiveness became a measurable quantity rather than a vibe. Every time someone complains that a touchscreen feels laggy, they are using a frame that gaming built.",
-      "Something similar happened to how software ships. Steam is usually discussed as a storefront, but its more consequential effect was normalizing the idea that software is never finished. Before continuous patching, bugs found after the disc went to manufacturing lived forever. Ship, observe, patch, repeat is now how nearly all consumer software operates, and it was games that made it routine, along with the deployment pipelines and telemetry needed to push changes to millions of people at once and notice when a change made things worse.",
-      "The section most of these cheerful histories omit is accessibility, and it belongs here precisely because it was not inevitable. Games spent decades being straightforwardly hostile to disabled players, and the shift came from sustained pressure by those players rather than from engineering enthusiasm. Microsoft's Xbox Adaptive Controller reframed input as modular rather than fixed, and the ecosystem around it influenced assistive technology well outside gaming. Remappable controls, granular difficulty settings, colorblind modes, readable subtitles: baseline expectations now, and only because people fought for them. The broader lesson games demonstrated at scale is that accessibility features improve things for everyone. Subtitles are used overwhelmingly by people who can hear perfectly well.",
-      "Which brings me to the framing I keep returning to. If you want to know what consumer hardware was actually capable of in a given year, do not read the specification sheet. Specifications describe theoretical maxima under ideal conditions. Look instead at what shipped as a game, because a game describes what a team could extract from that hardware under real constraints, on a deadline, at a price a normal person would pay, without stuttering. It is a benchmark that also had to be fun, which is a far harder standard. Doom in 1993 tells you what a 486 could do when someone was clever about it. The Last of Us Part II is a document of the PS4's absolute ceiling, made at the very end of that machine's life, once the engineers had learned every trick it had.",
-      "That is the argument. Games are not merely a driver of innovation; they are the industry's most honest instrument for measuring what is possible right now, because they are the only software that must be fast, beautiful, correct, cheap, and delightful at once, judged by an audience with no professional obligation to be forgiving. The graphics card is the part of that story that got famous. It is not the part that matters most.",
-    ]
-  },
-  {
-    title: "The Algorithm Always Wins: How AI Turned Prediction Markets Into a Mirror",
-    date: "June 2, 2026",
-    paragraphs: [
-      "Whenever I think about the modern bettor, and it has less to do with the actual mechanics of gambling than it is about a particular kind of confidence that has quietly shifted in character over the last several years; because the person placing a bet used to carry their edge in their head, a privately assembled worldview built from years of watching, reading, and developing an almost clinical understanding of the psychological tendencies of other bettors, the way fear inflates an underdog's odds, the way irrational loyalty to a popular team distorts a line, the way the market itself behaves like a living organism responding to collective human irrationality in ways that a careful observer could learn to anticipate and quietly exploit. That was the cornerstone of serious betting for decades: not just knowing the sport, but knowing the bettor, knowing that the person on the other side of the market was subject to the same greed, the same overconfidence, the same tribal attachments that have always made human beings reliably imperfect predictors of uncertain outcomes.",
-      "What's happened since is worth sitting with for a moment, because it isn't simply that AI improved the analysis. It's that AI extracted the pattern from the noise with a precision that older statistical models couldn't approach: stripping out the anomalies, deprioritizing the outliers, converging on the trend with an efficiency that would have seemed almost unfair to the bettors of an earlier generation who had spent years manually constructing the same picture. And I might find that development fascinating and leave it there, except that this optimization has been aggressively commercialized and democratized in a way that fundamentally changes what it means to have an edge. The person placing a bet on a sport they barely follow, screenshot already loaded into ChatGPT, confidence borrowed wholesale from an algorithm they couldn't describe if pressed, is now operating with a version of the same infrastructure that serious analysts spent careers building from scratch. What was once a competitive asymmetry has been productized, packaged, and sold back to the average person as empowerment.",
-      "Consider what it actually looks like in practice: there's a person who has followed a particular team for a decade, someone who has absorbed enough about that team's tendencies, their history in certain contexts, the particular texture of their inconsistencies and quiet strengths, to arrive at a genuine conviction that an upset is not just possible but probable in a way that the broader market hasn't yet priced in. That conviction is earned; it is the product of sustained, unglamorous attention paid to something most people don't care enough to look at that closely, and it used to represent a real asymmetry: the odds hadn't caught up to what this person knew, and the payout, when it came, was the market's delayed acknowledgment of a private insight. Now set next to them the person who couldn't tell you anything meaningful about that team, but who has received the same underlying signal from an app that has already done the distillation; they arrive at the same bet through an entirely different and far less effortful path, and in doing so, they join what has quietly become a crowd, all of them compressing the very odds that made the opportunity worth taking, turning what should have been a seismic payout into something considerably more modest.",
-      "The consequences of this are becoming measurable in places like Kalshi, which represents something genuinely new in this space: a federally regulated prediction market where users can place contracts on the outcomes of political events, economic indicators, even cultural moments, a reframing of what a \"prediction market\" means that expands it well beyond sports and into the territory of forecasting as a financial instrument. The normalization of platforms like Kalshi signals that this isn't a fringe behavior anymore; it's a recognized, institutionalized mode of engaging with uncertainty that carries the implicit endorsement of regulatory legitimacy. And what I find worth examining in that normalization is the way it accelerates exactly the dynamic I'm describing: more participants, more of them algorithmically advised, all of them converging on the same optimized consensus.",
-      "Because here's what that convergence actually produces, and this is where the old saying about the house always winning takes on a different texture: when everyone is running the same models and informed by the same distilled pattern-recognition, the underdog bet that used to reward genuine insight starts to pay out like a consensus pick. The anomaly the algorithm surfaces to its client, the seismic upset that was supposed to be your private discovery, has already been surfaced to everyone else's client too. You're not betting against human intuition and its beautiful irrationality anymore; you're betting against a distributed system of optimized advice that has already priced in the very insight you thought was yours. The playing field hasn't leveled so much as it has been tilted in a new direction, one where the advantage belongs not to whoever understands the game best, but to whoever is feeding the model that everyone else is already consulting.",
-    ]
-  },
-  {
-    title: "Right Place, Right Time, Right Terms?: How AI Turned Ordinary Hardware Into Political Currency",
-    date: "May 10, 2026",
-    paragraphs: [
-      "There's a particular kind of vertigo that comes from watching something you once took for granted become suddenly, urgently indispensable. Nvidia's graphics cards spent the better part of three decades as the quiet workhorses of gaming rigs and animation studios: important in the way that good tools are important, valued by those who needed them, invisible to everyone else. Then the AI wave crested, and almost without announcement, those same chips became the subject of export controls, Senate hearings, and trillion-dollar market valuations. The hardware didn't change. The world's relationship to it did.",
-      "What happened wasn't simply that AI created new demand. It was that AI exposed a scarcity nobody had bothered to map, because nobody had imagined needing it at this scale. The mathematical operations that graphics cards perform, those dense parallel computations originally designed to render light against a polygon, turned out to be almost perfectly suited to training neural networks. This wasn't planned. It was a coincidence of architecture that retroactively made decades of gaming hardware development look like preparation for something else entirely.",
-      "That same realization has rippled outward into infrastructure most people pass by without a second thought. Data centers: those anonymous warehouse-sized buildings humming on city outskirts, once treated as boring operational overhead, are now classified as strategic national assets. Undersea cables carrying internet traffic between continents are subjects of military intelligence briefings. Regions with cheap, stable electricity have become destinations that the wealthiest companies in the world are actively competing to plant roots in. AI didn't build any of this; it simply revealed how load-bearing it already was.",
-      "For the people who happen to own or operate this infrastructure, the revaluation has been genuinely difficult to believe. A data center operator who spent years negotiating modest contracts with regional businesses now fields calls from hyperscalers willing to sign decade-long leases at rates that would have seemed fictional five years ago. A country with surplus hydroelectric power that was once a footnote in energy economics is now a location being actively courted by the largest technology companies on earth.",
-      "But elevation of this kind rarely arrives cleanly. The data center operator signing that hyperscaler lease isn't just gaining revenue; they're entering a relationship with an entity whose legal resources and negotiating leverage dwarf their own by orders of magnitude. The country courting AI infrastructure investment isn't simply attracting capital; it's accepting a dependency that will shape its energy policy, its land use, its regulatory posture, for a long time. What looks like opportunity from the outside has a way of feeling, once you're inside it, like a different kind of constraint: less a seat at the table and more a chip on the board, valuable precisely because others have decided you are, and subject to the consequences of that distinction. The vertigo, it turns out, doesn't go away once you've risen: it just comes from a greater height.",
-    ]
-  },
-  {
-    title: "The Memory Market: How Platforms Reconstruct Your Past to Own Your Present",
-    date: "April 2, 2026",
-    paragraphs: [
-      "Imagine you're scrolling through your feed on a quiet Tuesday evening, not looking for anything in particular, and suddenly a video appears: a cartoon you watched obsessively at age nine, or a song that was inescapable during a specific summer you can still smell if you think hard enough. And something happens to you in that moment that is disproportionate to the stimulus: your thumb stops, your chest does something complicated, and you watch the whole thing with an intensity you haven't brought to anything online in weeks. The platform noticed. It always notices.",
-      "What's happening in that moment isn't accidental, and it isn't particularly mysterious once you understand what these platforms are actually optimizing for, which is not your happiness or your sense of connection to the past, but rather a very specific neurological state that researchers have been documenting for years: the way nostalgia, unlike almost any other emotion, produces engagement that is simultaneously intense and uncritical, where the viewer is too emotionally activated to scroll away and too softened by sentiment to apply the kind of skeptical distance they might bring to content that doesn't carry that warm, amber glow of the remembered past. Nostalgia is, from an algorithmic perspective, almost a perfect engagement vector: it requires no new information to trigger, it draws on material the platform has already indexed about your behavior, and it produces a quality of attention that regular content simply cannot reliably manufacture.",
-      "The profitability of this becomes clearer when you consider a particular phenomenon that I find genuinely unsettling, which is the way these feeds consistently resurface things you were never actually that invested in the first time around: a band you listened to occasionally becomes a cornerstone of your \"era,\" a show you watched passively in the background becomes a defining cultural touchstone of your childhood, a game you played twice becomes evidence of a whole aesthetic identity the algorithm has quietly assembled on your behalf. The platform isn't retrieving your memories so much as it's constructing them, taking weak signals from your past behavior and amplifying them into something that feels like deep personal history, because deep personal history is what keeps you watching for another forty minutes.",
-      "There's a second, more calculated motive worth examining here, which is the way nostalgia content functions as a rebranding tool for platforms that are dissatisfied with their current cultural perception; a platform that has become associated with divisive political content or low-quality influencer material can flood your feed with the aesthetics of a simpler internet, early 2010s YouTube culture, vintage video game footage, the visual language of a web that felt more innocent and playful, and in doing so, essentially ask you to transfer the warmth you feel toward that lost era onto the platform itself, to associate it with something you loved rather than something you currently tolerate.",
-      "But the most underexamined consequence of all this, and the one that I think deserves more serious collective attention than it currently receives, is the long-term identity question: because if the algorithm is consistently presenting you with a curated, distorted, commercially motivated version of who you were, and that version starts to snowball across years of engagement history, each nostalgic interaction feeding the next, you begin building an autobiographical self-concept that is partly a fabrication you never consciously authored. The person the platform thinks you are, assembled from ten years of engagement data and optimized for maximum retention, starts to feel indistinguishable from the person you actually are; and by the time you notice the difference, if you notice it at all, the two have been living together so long it's hard to know which one showed up first.",
-    ]
-  },
-  {
-    title: "The Resume Ouroboros: How AI Recruiting Created a Loop Nobody Wins",
-    date: "March 4, 2026",
-    paragraphs: [
-      "There's something almost darkly comedic about the current state of hiring, something I keep turning over in my mind whenever I think about what it must feel like to be a recruiter at a mid-sized company right now, sitting across a desk metaphorically piled floor-to-ceiling with applications and trying to locate, somewhere in that avalanche, the actual human being who would be genuinely good at this job; because what's happened in the labor market over the last few years isn't just a supply and demand problem, it's a cascading series of miscalculations and overcorrections that has somehow managed to make everyone involved worse off simultaneously, which is a feat of systemic dysfunction so complete it almost demands a kind of grudging respect.",
-      "It starts, as most things do, at the top: the prestige employers, the brand-name companies that every ambitious graduate has been socialized since childhood to covet, have quietly erected walls around their hiring pipelines that are nearly impenetrable without an internal referral, a warm introduction, or the kind of implausible credential combination that asks you to have three years of professional experience in a tool that has existed for two. The resume scanning algorithms these companies deploy aren't really screening for talent so much as they're screening for pattern-matching against a template of the last person who succeeded in the role, which means the process has a kind of circular logic built into its foundation, where the ideal candidate is essentially a statistical ghost assembled from past hires rather than a real person with a genuinely interesting or unconventional background. And the cruelest part of this system is its invisibility: you submit your application into what feels like a void, and the void occasionally sends back a politely worded email telling you it has decided to move forward with other candidates, without ever acknowledging that the void never actually looked at you to begin with.",
-      "What happens next is where it gets genuinely interesting to me, because the predictable human response to that rejection is to recalibrate downward, to reason that if you can't get the big fish to respond, you'll cast your line somewhere more accessible, somewhere that still has humans making decisions; and so a massive, demoralized cohort of overqualified and underappreciated applicants begins redirecting its energy toward smaller companies, flooding their inboxes with applications in a volume those organizations were never built to handle. These smaller companies, faced suddenly with the same deluge the big players had been quietly managing with automation, arrive at the same conclusion: we need a filter. And so they build one, or license one, or bolt one onto their applicant tracking system, and suddenly the dynamic that drove applicants away from the prestige employers has metastasized into the very companies they fled toward.",
-      "The applicant, catching on eventually because the rejection emails have that same automated coldness regardless of the company's size or logo, learns the lesson the hard way and begins adapting: studying which keywords seem to pass through the scanners, restructuring their experience into a particular syntax, importing the vocabulary of whatever role they're chasing until their resume reads less like a document about a person and more like an SEO-optimized landing page for a human being. And what gets lost in that optimization process is precisely what would make a human recruiter pause and actually want to make a phone call: the idiosyncratic project that doesn't fit neatly into a bullet point, the unconventional career path that suggests genuine curiosity, the particular phrasing that tells you something real about how someone thinks.",
-      "What strikes me most when I sit with all of this is that we've constructed a hiring ecosystem where two different kinds of artificial intelligence are essentially negotiating with each other, the resume-generating tools and the resume-scanning tools locked in a kind of arms race, while the actual humans on both ends of the transaction, the recruiter who genuinely wants to find someone good and the applicant who genuinely wants to contribute something real, are increasingly spectators to a process that was ostensibly designed to serve them both.",
-    ]
-  },
-  {
-    title: "Online Advertising: The Evolution of Intrusion and the Illusion of Value",
-    date: "February 2, 2026",
-    paragraphs: [
-      "There's this peculiar relationship we've developed with online advertisements over the years, one that oscillates wildly between grudging acceptance and outright hostility, and what strikes me most is whether this tension is merely a byproduct of poor implementation or if it reveals something more fundamental about the incompatibility between what platforms need to survive and what users want from their digital experiences.",
-      "When I trace the evolution of online ads from their earliest iterations, those garish, blinking banner ads of the late 1990s that felt more like digital billboards awkwardly transplanted onto web pages, to the sophisticated, algorithmically targeted content we encounter today that knows what we want before we've fully articulated it to ourselves, what strikes me most isn't just the technological advancement but the philosophical shift in how advertising positions itself within our online ecosystem. Those early banner ads were honest in their crudeness; they made no pretense about being anything other than what they were, interruptions to your browsing experience that you could easily ignore or click past without much thought. But somewhere along the timeline, as platforms realized that user attention had become the most valuable commodity in the digital economy, advertising evolved from an obvious intrusion into something far more insidious: content that masquerades as recommendation, as personalization, as the platform genuinely trying to show you things you might actually care about.",
-      "This shift in presentation speaks to what I think is the central tension in modern online advertising, which is this fundamental clash between monetization as a business necessity and visibility as a user experience feature, where platforms have to somehow convince us that the ads we're seeing aren't just revenue generators for them but are actually valuable additions to our feeds, genuinely helpful suggestions that enhance rather than detract from our time online. And yet this tension becomes even more fraught when you consider the growing prevalence of ad blockers, which represent users taking control of their experience at the direct expense of web developers and content creators who rely on advertising revenue not just to profit but to keep their sites functional and continuously improving, creating this edge case where user empowerment becomes, from another angle, a form of freeloading that undermines the very ecosystem we claim to value. The narrative that's been carefully constructed around this is fascinating to me because it attempts to reframe something we inherently understand as a nuisance, being sold things we didn't ask for, as a service, a curation of products and experiences tailored specifically to our interests and needs. And the truly disorienting part is that sometimes this narrative actually holds true; sometimes an ad does introduce me to a product I genuinely needed or wanted, and in those moments, the line between exploitation and value becomes genuinely blurry, making me question whether my resistance to advertising is justified or if I'm simply being stubborn about accepting a system that, despite its flaws, occasionally works in my favor.",
-      "But then I circle back to the methods employed to achieve this targeted relevance: the cookies tracking my every click, the data mining operations that build increasingly detailed profiles of who I am and what I want, the soft surveillance that feels less like a company trying to serve me better and more like an invasive observer cataloging my digital life for purposes I didn't consent to and don't fully understand, and I'm forced to confront the question of whether any amount of advertising relevance justifies these means. Because here's what troubles me most: even if we accept that targeted advertising can sometimes provide genuine value, that it can connect users with products they actually need and might never have discovered otherwise, we're still left with this uncomfortable reality that the infrastructure required to deliver that value is built on a foundation of data collection practices that most users don't truly understand and wouldn't agree to if they did, creating this bizarre situation where we've collectively traded our privacy for the convenience of not having to see ads for products we'd never buy, as if that were a fair exchange.",
-      "The question that looms largest for me is whether there's something fundamentally broken in a system where the only way to make digital platforms financially viable is through advertising models that require such extensive user surveillance, or if we've simply accepted this as the inevitable cost of \"free\" services without seriously questioning whether alternative models might exist. The evolution of online advertising hasn't just been about technological advancement; it's been about gradually normalizing increasingly invasive practices by dressing them up as features, as personalization, as platforms caring about our preferences, and I'm not sure we've collectively reckoned with what we've lost in that trade, or whether the value we've gained even begins to justify the means employed to deliver it.",
-    ]
-  },
-  {
-    title: "Price Personalization: The Paywall You Saw Coming",
-    date: "January 5, 2026",
-    paragraphs: [
-      "I've been thinking a lot lately about the strange emotional contract we unknowingly sign when we adopt a new service in its early days, back when everything feels generous and almost too good to be true; and I find myself wondering if the eventual sting of price personalization hurts so much not because of the money itself, but because of what that money represents: the dissolution of a relationship we thought was built on mutual benefit.",
-      "There's something uniquely powerful about discovering a product that works beautifully and asks for almost nothing in return. Outside of general marketing practice, when a company releases something genuinely useful and keeps it accessible and flexible, a quiet transformation begins to take place within the user. It's not just trust that develops; it's something closer to pride, this internal narrative that whispers, \"hey, I'm using such a valuable resource with little to no caveats.\" You start to feel like you've found a secret, like you've beaten the system somehow, and that feeling becomes part of your identity as a user of that service.",
-      "So when the demand is confirmed and the price point inevitably spikes, when the dreaded tiered subscriptions start appearing like unwelcome guests, something peculiar happens beyond the general disdain of having to pay more for what you were doing freely just a week ago. An odd phenomenon emerges in which users power through the paywall with a motivation that runs deeper than mere dependence: it's the nostalgia of the app's original state, the memory of how much of a service it was to you, even if the current version, bloated by common corporate greed, has begun to cut corners and perform noticeably worse. The thing is, even when we notice the decline, we don't acknowledge it as much as we'd like to admit; we've already invested too much of ourselves into the relationship.",
-      "What's really the solution here? Should we incentivize wary users to clear their caches during the early days of a service's lifecycle before the makers can weaponize that information against them? But isn't that early cache data precisely what allows the app to improve and personalize the user's experience in the first place? This toxic dynamic only amplifies complaints rooted in the dread of having no way to enjoy the app without conforming to whatever terms the company dictates.",
-      "On the other hand, I find myself unable to ignore the perspective of these early stage companies who treat their product like a newborn they've had financially babysat by initial investors. There's a certain point at which we have to acknowledge that those \"flexible\" elements of their service might be costing them considerable money; they're gambling on gaining a trusted user base. Once accomplished, they've likely promised those investors a plan to monetize the service and recoup some of that initial faith. This is excusable as basic good practice from a business standpoint.",
-      "However, it becomes an entirely different case when prices and paywalls multiply not out of necessity but out of opportunism: the company realizing they've become the sole provider of said service, feeding deliberately from the reliance and desperation of customers who have nowhere else to turn. The line between sustainable business and exploitation is thin, and I suspect most companies know exactly when they've crossed it; they simply choose not to care, because by then, we're already too attached to leave.",
-    ]
-  },
-  {
-    title: "The Moderation Paradox: Anonymity, and the Limits of Automated Oversight",
-    date: "December 2, 2025",
-    paragraphs: [
-      "Today I want to touch base on something that's been on my mind lately, a topic I keep returning to whenever I think about the state of online spaces and the invisible labor that keeps them functional, this question of content moderation and why, no matter how sophisticated our AI systems become, no matter how many billions we pour into machine learning models designed to detect hate speech and violence and the darkest corners of human expression, we still haven't managed to relieve the burden from what some have called \"the janitors of the internet,\" those human moderators who spend their days, often for barely livable wages, sifting through the digital sewage of humanity so that the rest of us can scroll through our feeds without stumbling upon something that would haunt us for weeks.",
-      "The moral calculus here troubles me deeply, because we've essentially created a system where protecting the mental health of millions requires sacrificing the mental health of thousands, where the price of a sanitized internet experience is paid by real people who develop PTSD, depression, and lasting psychological damage from their daily exposure to child exploitation material, graphic violence, and the concentrated hatred that humans are capable of producing when given anonymity and a keyboard. And yet, despite this human cost, we can't simply hand the job over to algorithms, because automated moderation fails in ways that are both predictable and profoundly difficult to solve, it lacks what I can only describe as cultural fluency, that intuitive understanding of when something crosses from edgy humor into genuine harm, when a phrase that looks innocuous is actually a dog whistle understood only by those it's meant to reach.",
-      "Social media platforms have discovered, often through spectacular public failures, that context is everything and context is precisely what AI struggles to grasp. The same words can be reclamation or slur depending on who's speaking, the same image can be documentation or glorification depending on intent, and the ever-evolving lexicon of hate, where communities develop shorthand, inside jokes, and coded language specifically designed to evade detection, means that any trained model is perpetually playing catch-up against human creativity deployed toward malicious ends. Reddit's approach of community-specific moderators acknowledges this reality, recognizing that someone embedded in a community can read the room in ways an algorithm simply cannot, but this solution introduces its own troubling questions: if moderators are anonymous participants in the communities they police, what prevents the fox from guarding the henhouse, what stops someone who shares a community's hateful beliefs from selectively enforcing rules to protect their ideological allies while punishing outsiders?",
-      "And this is where I find myself stuck in a loop of uncomfortable questions, because the alternative to trusting anonymous community moderators is to swing back toward automated systems that, when deployed too aggressively, end up punishing users who had no hateful intent whatsoever, people who used a word in a context the algorithm couldn't parse, who made a dark joke that landed wrong in the training data, who quoted something offensive in order to critique it and found themselves banned for the very content they were condemning. The brutality of automated moderation isn't just in what it misses but in how it overcorrects, how it flattens the rich, messy, context-dependent nature of human communication into a binary of \"violation\" or \"not violation\" without any of the nuance that a human reviewer, for all their psychological toll, would bring to the table.",
-      "What strikes me most when I sit with all of this is that we're essentially asking an impossible question: what does faithful and moral moderation even look like when the communities we're trying to moderate are as diverse and contradictory as communities in the physical world, where norms and culture and acceptable speech vary not just from country to country but from neighborhood to neighborhood, from friend group to friend group, from one corner of a subreddit to another? We want universal rules applied with contextual sensitivity, we want speed and scale without sacrificing accuracy, we want to protect users from harm without censoring legitimate expression, and we want all of this without destroying the mental health of the people tasked with making these judgment calls thousands of times a day.",
-      "I don't have a neat resolution to offer here, and I think anyone who claims to have one is either selling something or hasn't thought about it hard enough. What I do think is that we need to stop treating content moderation as a problem that can be \"solved\" with the right algorithm or the right policy update and start treating it as an ongoing, inherently imperfect negotiation between competing values that will never fully resolve. Maybe the best we can do is build systems that fail gracefully, that err on the side of human review for edge cases, that compensate moderators fairly and provide genuine mental health support, that give communities some autonomy while maintaining accountability structures that prevent the worst abuses of power. It's not satisfying, it's not elegant, and it certainly doesn't make for a good press release, but it might be the most honest way to approach a problem that, like the internet itself, is fundamentally a reflection of who we are as people, in all our creativity and cruelty and everything in between.",
-    ]
-  },
-  {
-    title: "Incognito Mode: Perception of Online Privacy vs. Platform Reality",
-    date: "November 2, 2025",
-    paragraphs: [
-      "I've been thinking a lot lately about this strange dance we all do with our privacy online, where we carefully curate who can see our vacation photos and scrutinize our friend lists, all while simultaneously agreeing to terms of service that we haven't read and wouldn't fully understand even if we had—and the more I dig into the research on this topic, the more I realize that this contradiction isn't just about laziness or apathy, but rather reflects something much deeper and more troubling about the fundamental mismatch between how we think privacy works on social platforms and how it actually works behind the scenes.",
-      "What really gets me is this concept that Nov and Wattal (2009) identified in their research on social computing privacy concerns, which is that we don't actually have just one unified sense of \"privacy\" that we apply across the internet—instead, we have these completely different frameworks for thinking about \"internet privacy concerns\" (which is our anxiety about faceless corporations collecting our data) versus \"community-specific privacy concerns\" (which is our worry about what our actual friends and connections might see or do with our information). The fascinating and somewhat disturbing part is that we tend to focus almost entirely on that second type of concern, obsessing over whether our ex can see our posts or whether our boss might stumble upon that questionable photo from 2019, while the platforms themselves are operating on a completely different level of data collection and usage that most of us barely even consider when we're making decisions about what to share.",
-      "The whole thing becomes even more paradoxical when you consider what Kokolakis (2017) calls the \"privacy paradox,\" which describes this bizarre situation where we'll tell researchers in surveys that we're deeply concerned about our privacy and that we value it tremendously, but then we'll turn around and post incredibly personal information online for the smallest of rewards—sometimes just for the dopamine hit of getting likes and comments from our peers. What this suggests to me, and what Kokolakis argues pretty convincingly, is that privacy isn't really a rational economic calculation where we're carefully weighing costs and benefits like some kind of privacy economists, but rather it's this messy, complicated social and psychological phenomenon where the immediate gratification of social connection and validation consistently trumps these abstract, distant, hard-to-conceptualize risks about what might happen to our data in the future.",
-      "When you actually look at the empirical research on what people understand versus what's really happening with their data, the gaps become almost comically large in a way that would be funny if it weren't so concerning. Faisal and Alsumait (2011) found in their study of 222 social network users that while people rated themselves pretty confidently on understanding privacy settings—averaging around 3.2 to 3.6 on a 5-point scale—their actual behaviors told a completely different story, with 76% posting their real names, 59% their email addresses, and 63% their birthdays, all while expressing concern that platforms might be using their data. This creates what I think of as a dangerous form of the Dunning-Kruger effect specifically for privacy, where the people who think they understand privacy controls but actually don't are probably the ones taking the biggest risks because they have this false sense of security that leads them to share more than they otherwise would.",
-      "But here's where it gets really interesting, and honestly kind of infuriating: Rao and colleagues (2016) actually went through and systematically compared what users expect platforms to do with their data versus what platforms actually do according to their privacy policies, and they found these consistent, predictable mismatches that help explain why so many of us feel blindsided when we learn about certain data practices. For instance, users generally didn't expect websites to collect their contact information without them creating an account—they operated under this \"explicit consent\" mental model where data collection only happens when you actively fill out a form—but platforms were actually collecting this information in all sorts of passive ways that users weren't aware of. On the flip side, and this is kind of darkly amusing, users were sometimes more paranoid than they needed to be, incorrectly believing that platforms would share their contact information when many platforms actually don't engage in that particular practice, which means we're sometimes sacrificing utility and avoiding platforms based on fears that aren't even grounded in reality.",
-      "The legal dimension of all this, which Mizrahi (2021) explores in depth, might be the most troubling aspect of the whole situation because it reveals that this perception-reality gap isn't just an accident or a communication failure—it's actually being actively perpetuated by legal mechanisms that create an elaborate theater of consent. Those terms of service and privacy policy agreements that we all click through without reading aren't really designed to inform us or protect us, despite their reassuring names; instead, they're primarily legal documents designed to protect the platforms by obtaining our formal consent to practices that we don't actually understand and probably wouldn't agree to if we did. The very term \"Privacy Policy\" is itself a kind of deception, implying protection when these documents often actually authorize extensive data collection and sharing practices that would alarm most users if explained in plain language.",
-      "What really strikes me about all this research, taken together, is that the gap between our perceptions and reality isn't just about individual users being confused or uneducated—it's about fundamental misalignments between how human beings naturally think about privacy (through social relationships, contextual norms, and trust) and how privacy actually operates in technical and legal systems (through access controls, data flows, and formal consent mechanisms). We're essentially trying to navigate a highly technical, legally complex data ecosystem using social intuitions that evolved for face-to-face interactions in small communities, and it's not working, and I'm not sure it ever really can work without fundamentally redesigning either how these platforms operate or how privacy is legally structured or probably both. The truth is, I don't think this is a problem that can be solved simply by making privacy policies easier to read or giving users more granular controls over their data—though those things certainly wouldn't hurt—because the core issue is that we're operating with completely different conceptual frameworks than the platforms are, and no amount of interface tweaking can bridge that fundamental gap. What we probably need instead is a complete rethinking of how privacy protection works in social computing environments, moving away from this fiction of informed consent and toward technical and legal frameworks that actually match users' reasonable expectations about how their data should be handled, even when they haven't read a 50-page legal document to understand exactly what's happening behind the scenes.",
-    ]
-  },
-  {
-    title: "Voice of Reason(ing): Why AI's Vocal Ambitions Miss the Mark or Don't Have One to Miss",
-    date: "October 23, 2025",
-    paragraphs: [
-      "I've been thinking a lot lately about voice integration in AI, and I can't help but wonder if this push toward perfecting the way artificial intelligence sounds—making it mimic us, respond like us, converse with the cadence and warmth we associate with human interaction—is actually what we need or want, or if it's simply an assumption built on decades of retrofuturistic media that promised us talking computers as the ultimate achievement, a nostalgic benchmark we've been chasing without really interrogating why.",
-      "It reminds me of how, before ChatGPT and the other sophisticated models that emerged in the 2020s fundamentally changed our expectations, we were comfortable with AI being somewhat terrible—predictably limited, frequently misunderstanding us—because those failures felt like a distant problem that would take years, maybe decades, to solve, and there was something almost reassuring about that buffer zone between us and true machine competence.",
-      "But here's what keeps circling back in my mind: if Siri, in its initial debut, had been indescribably brilliant at its intended function, if it had truly understood context and nuance and responded with genuine conversational fluency, we would have immediately opened a vortex of social deviances and behavioral shifts that had never been case-studied before, much like how the smartphone era introduced us to problems we couldn't have anticipated—the way we compulsively check our phones before bed despite knowing it disrupts our sleep, or how we've normalized using our screens as shields to avoid unwanted social interactions in public spaces, creating this pocket dimension where we're physically present but psychologically elsewhere.",
-      "What fascinates me most, though, is how we judge voice AI not by its technical shortcomings but by what I'd call its \"social shortcomings\"—we don't think of Siri or Alexa making mistakes as bugs in the code that need debugging, but rather as social exploits, awkward moments where the AI fails to read the room or respond appropriately, the same way humans constantly navigate social situations to avoid being exploited or embarrassed themselves.",
-      "This phenomenon places voice AI on the highest shelf of technologies we need to \"protect from human hubris,\" right alongside features like Face ID, where the novelty wore off almost instantly and was immediately replaced by social dread about potential misuse—someone using your face to unlock your phone while you're sleeping, or holding up a photo to bypass security—and voice is arguably even more vulnerable because there's something about using a camera that holds people socially accountable in a way that talking to a device doesn't. A visual \"no\" on a screen creates a clear, definitive barrier—a password block that cuts off all information instantly—whereas a voice model, by design, has to engage in conversation with a perpetrator, and in that conversational dance, even while being confidential and cautious, it might accidentally spill unnecessary tidbits of information simply because that's what conversation does, it flows and meanders and sometimes reveals more than intended.",
-      "This brings me to what I find most perplexing about voice AI's trajectory: what exactly is its endgame for improvement? Sound too advanced, too proper, too articulate, and it immediately feels worthless to users who want something that feels natural and approachable; dumb things down, incorporate slang and sentence breaks and adopt a coerced narrative style meant to capture the shortened attention span we bring to human conversation, and suddenly we're reminded it's just a bot, which then triggers this new environment where users feel entitled to make desperate, curt demands—\"be more concise,\" \"get to the point,\" \"just answer the question\"—because the sense of respect becomes optional when you're talking to something that isn't human, even though, paradoxically, we still treat these interactions as socially charged moments where rudeness feels uncomfortable.",
-      "The misuse isn't just in what people demand but in how they demand it, and I've noticed people often feel genuinely uncomfortable making certain requests to their voice assistants in public, in front of other people, because they know those around them will judge them for being rude or impatient with what amounts to a machine, which speaks to this deeper human tendency to project social dynamics onto anything that exhibits human-like qualities.",
-      "As voice integration becomes more prevalent in public spaces beyond our homes—in stores, offices, shared transportation—I think we're going to see this phenomenon intensify exponentially, because humans have this almost involuntary sympathy for things that showcase human-like qualities, the same way we've developed complex emotional relationships with pets like dogs and cats who depend on us and respond to our moods, and we'll find ourselves caught in this strange ethical gray zone where we know intellectually that we're talking to code, but emotionally, we can't quite shake the feeling that politeness still matters, that tone still counts.",
-    ]
-  },
-  {
-    title: "GlassMorphism: Fad or the Future?",
-    date: "December 22, 2024",
-    paragraphs: [
-      "I find myself endlessly fascinated by the ebb and flow of design trends, particularly those that seem to captivate the collective imagination so thoroughly, like glassmorphism. It's almost impossible for me to examine it without my mind spiraling into a maze of questions about why it works, how it makes us feel, and whether it's destined to linger or fade into obscurity. There's something almost poetic about the way glassmorphism mimics the translucent, ethereal quality of frosted glass—how it manages to feel both futuristic and oddly familiar, as though it's part of a shared visual memory we've all tapped into, consciously or not. It's hard not to wonder if this resonance is what makes it so alluring, or if it's simply a clever trick of the light.",
-      "When I think about its strengths, I find myself grappling with the tension between aesthetic beauty and practical utility. On the one hand, glassmorphism has this undeniable elegance—it invites you to peer through the layers of a design, teasing you with just enough transparency to create curiosity without overwhelming your senses. But then, my mind quickly shifts to the potential drawbacks, like the performance costs on less powerful devices, or the accessibility challenges that arise when a design is too subtle for some users to navigate comfortably. It's like trying to balance on a knife's edge, where the success of a design trend hinges on its ability to satisfy both the artistic and the functional. And yet, isn't that the eternal struggle of good design?",
-      "I suppose what I find most thought-provoking about glassmorphism is its dual nature—it feels both fleeting and timeless, as though it could just as easily be a passing obsession as it could be a permanent fixture in our design toolkit. But then, a question inevitably arises to the surface for me: is this style meant to have boundaries? Should it be applied indiscriminately across all use cases, or is it meant to serve a more deliberate, even symbolic, purpose?",
-      "When I see glassmorphism in action, it often feels like more than just a design choice—it feels like a signal. There's an intentionality to the frosted layers, the soft glows, and the delicate interplay of transparency and depth that suggests it's not merely about making something look beautiful. It seems to whisper, \"This is cutting-edge. This is advanced.\" I can't help but wonder if its purpose lies not in universality but in its capacity to convey sophistication, to act as a visual cue that what you're engaging with is technologically forward-thinking. Its as if glassmorphism has this almost uncanny ability to project an image—not necessarily of the future as it will be, but of the future as we want to imagine it: It's a crafted ideal, a version of technology that feels clean, light, and accessible, as though it's trying to reassure us that the complexity of what lies beneath is nothing to fear. But this leads me to wonder: does this aesthetic lose its potency when it's applied to products or interfaces that don't inherently demand that kind of association? If every app, every site, and every button adopts this glossy, glassy sheen, does it still communicate innovation—or does it become just another visual gimmick?",
-      "Perhaps glassmorphism works best when it's tethered to a sense of purpose, when it acts as a familiar yet forward-thinking marker for technological sophistication. For example, when I see it in systems like macOS Big Sur or Windows 11, it feels right—it matches the narrative of those platforms as cutting-edge and sleek. But I find myself questioning how it would feel in, say, a grocery store's app or a brand trying to sell soap. Would the frosted layers and glowing accents elevate the experience, or would they feel out of place, even disingenuous? And what does that tell us about the role of design in shaping not just how we interact with technology, but how we perceive its purpose? Ultimately, glassmorphism feels to me, aspirational in a way that feels almost universal, yet I wonder if it's a vision we should be careful with, one that's only effective when used sparingly and thoughtfully.",
-    ]
-  },
-  {
-    title: "Playlists: The Pros and Cons",
-    date: "September 16, 2024",
-    paragraphs: [
-      "For as long as I can remember, I never bothered to make playlists. It just seemed like unnecessary work—work I didn't care to do. To the horror of many, I was that person who hit shuffle play on my liked songs with absolutely no concern for whether the next track suited my mood or even remotely matched the context. And yet, there was something magical about that approach: the randomness, the lack of conscious effort to determine or align with a mood. I never felt the need to dig deep and analyze my emotional state or figure out what songs \"fit\" the moment. Instead, I let the shuffle decide for me, allowing the unpredictable sequence of songs to subconsciously shape my mood. More often than not, it saved me, lifting me out of a funk with an unexpected upbeat track. Of course, the opposite could happen too—a poorly timed song could sink my mood further—but those moments were rare, because ultimately, I genuinely liked all the songs in my library. If I didn't, they wouldn't be there.",
-      "This approach defined my listening habits for years, ever since I first downloaded Spotify as a teenager. To add some context, I've always been a music enthusiast—though I never felt the need to broadcast that fact. By the time I started college, my library had ballooned to around 6,000 tracks. Music was my personal thing, something I engaged with privately, though it often became a way to connect with others. Discussing artists, genres, and shared favorites with new friends on campus gave me insights into both their tastes and my own. My library was vast because my listening habits were open—if it sounded good, it sounded good. Over the years, I'd absorbed influences from countless genres, though I came to realize that not everyone approached music with the same openness. Some friends were steadfastly loyal to certain styles and wary of others, while others shared my eagerness to explore. These conversations helped me reflect on what I genuinely enjoyed and why.",
-      "Back then, my playlist strategy—or lack thereof—reflected this openness. I had one massive, catch-all playlist, essentially a more curated subset of my liked songs. It served as a safe space, filled with tracks I could confidently play in any social setting without worrying about raising eyebrows. It was a public-facing version of my library, stripped of anything too polarizing. But beyond that, I had no structured system, no categories or themes to speak of.",
-      "That changed the summer after my freshman year. It was a transitional time for me, both emotionally and mentally, and for the first time, I felt the urge to bring some order to my musical chaos. I decided to start making playlists—real ones, with actual thought behind them. The first few were nothing groundbreaking: broad themes and moods that anyone might relate to. But even as I experimented with these simple categories, I began to notice how much power a well-curated playlist had over my psyche. Listening to a collection of songs intentionally, rather than leaving it to chance, could steer my emotions in a way I hadn't fully appreciated before.",
-      "With this realization, I started making more playlists, each one more specific than the last. Interestingly, my years of shuffle playing had unintentionally prepared me for this task. Having been exposed to all the songs in my library with equal frequency, I knew my collection inside and out. It was easy to recall tracks that matched the mood I was trying to capture in a given playlist.",
-      "Initially, I thought I had a clear end goal: to create a handful of large playlists covering every major genre or mood. Once those were complete, I assumed, I could simply add new songs to the existing categories as I discovered them. But I quickly realized that approach didn't work for me. There was something special about the original tracklists of each playlist—so much so that I couldn't bring myself to add new songs later, even if they fit perfectly. Those playlists captured a moment, a mood, and altering them felt like tampering with a time capsule. This was when I realized I wouldn't be the type of person with a few mega-playlists I kept adding to indefinitely. Instead, I embraced the idea of creating new, smaller playlists as the need arose, each one tailored to a specific theme or feeling.",
-      "By the time my sophomore year rolled around, this strategy had become my norm. I started making playlists for increasingly niche emotions and situations, and now, as a senior, I have an almost absurd number of them. I often describe my playlists to friends as time capsules, because while they're initially made to capture a specific mood, the act of listening to them over time adds layers of meaning. Revisiting a playlist can transport me back to the exact moment in life when I created it, letting me relive those memories through the songs I chose.",
-      "One of the biggest advantages of this method is how much easier it makes sharing music. When someone asks for a recommendation, I no longer have to scroll through my recently liked songs in a panic, trying to remember that one perfect track. Instead, I can pull up a playlist that embodies the exact vibe I think they'd enjoy. But there's a downside too: the constant need for new music. To make a fresh playlist, I can't just rely on my current rotation—I need to seek out songs I haven't already used. This means taking breaks from my favorite playlists, which can feel like a chore. It also highlights a larger limitation: playlists, by nature, are finite. That's both their beauty and their flaw. They provide structure and focus, but they can also box you in, making it harder to explore new sounds.",
-      "In reflecting on all this, I realize how seriously I take playlist-making. Maybe too seriously. But for me, it's not just about organizing music—it's about capturing moments, emotions, and connections. And if that means overthinking every detail, well, that's just who I am.",
-    ]
-  },
+const Substack = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M4 4h16M4 8.5h16M4 13v8l8-4.5 8 4.5v-8z" />
+  </svg>
+);
+
+const LINKEDIN = 'https://www.linkedin.com/in/issa-mohamed-a2b4a4245/';
+const GOOGLE_GROUP = 'https://groups.google.com/g/parsing_queries';
+const SUBSTACK = 'https://substack.com/@issamohamed';
+
+const socials = [
+  ['GitHub', 'https://github.com/issamohamed', Github],
+  ['LinkedIn', LINKEDIN, Linkedin],
+  ['X', 'https://twitter.com/issamohamed23', Twitter],
+  ['Instagram', 'https://www.instagram.com/issa101issa/', Instagram],
+  ['Spotify', 'https://open.spotify.com/user/uchiaclan', Music],
+  ['Facebook', 'https://www.facebook.com/profile.php?id=100038231138445', Facebook],
+  ['Substack', SUBSTACK, Substack],
+  ['Email list', GOOGLE_GROUP, Mail],
 ];
 
-const articleStyle = {
-  backdropFilter: 'blur(12px)',
-  background: 'rgba(255, 255, 255, 0.1)',
-  borderRadius: '1rem',
-  padding: '2rem',
-  boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.1)',
-  border: '1px solid rgba(255, 255, 255, 0.2)'
+const external = { target: '_blank', rel: 'noopener noreferrer' };
+const link = (essay) => `#/${essay.slug}`;
+
+// localStorage can be unavailable (private browsing, blocked storage).
+const remember = (key, value) => {
+  try {
+    localStorage.setItem(key, value);
+  } catch (e) {}
+};
+const recall = (key) => {
+  try {
+    return localStorage.getItem(key);
+  } catch (e) {
+    return null;
+  }
 };
 
-const proseStyle = {
-  color: 'rgba(255, 255, 255, 0.9)',
-  lineHeight: '1.75',
-  fontSize: '1.05rem'
-};
+function Socials() {
+  return (
+    <div className="links">
+      {socials.map(([name, href, Icon]) => (
+        <a key={name} href={href} aria-label={name} title={name} {...external}>
+          <Icon />
+        </a>
+      ))}
+    </div>
+  );
+}
 
-const popupButtonStyle = {
-  flex: '1',
-  minWidth: '150px',
-  textAlign: 'center',
-  background: 'rgba(255, 255, 255, 0.15)',
-  color: 'white',
-  padding: '0.75rem 1.5rem',
-  borderRadius: '0.5rem',
-  textDecoration: 'none',
-  fontFamily: 'Georgia, serif',
-  fontSize: '1rem',
-  border: '1px solid rgba(255, 255, 255, 0.3)',
-  transition: 'all 0.2s',
-  cursor: 'pointer'
-};
+function ModeButton({ light, onFlip }) {
+  return (
+    <button type="button" className="mode" onClick={onFlip}>
+      {light ? '☾ Navy' : '☀ Light'}
+    </button>
+  );
+}
 
-export default function BlogPage() {
-  const [showPopup, setShowPopup] = useState(false);
-  const [showBackToTop, setShowBackToTop] = useState(false);
-  const firstArticleRef = useRef(null);
+function Card({ essay }) {
+  return (
+    <a className="s glass" href={link(essay)}>
+      <span className="kick">No. {essay.number}</span>
+      <h3>{essay.heading}</h3>
+      <p className="dek">{essay.subtitle}</p>
+      <p className="meta">{essay.date} · {essay.minutes} min</p>
+    </a>
+  );
+}
 
-  useEffect(() => {
-    const hasSeenPopup = localStorage.getItem('hasSeenSubscribePopup');
-    if (!hasSeenPopup) {
-      const timer = setTimeout(() => {
-        setShowPopup(true);
-      }, 3000);
-      return () => clearTimeout(timer);
-    }
-  }, []);
+const PEEK = 'Each bar is an essay, oldest to newest. Taller means a longer read. Hover to peek.';
 
-  useEffect(() => {
-    const handleScroll = () => {
-      if (firstArticleRef.current) {
-        const articleBottom = firstArticleRef.current.getBoundingClientRect().bottom;
-        setShowBackToTop(articleBottom < 0);
-      }
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+function Home({ light, onFlip, queryIndex, onNextQuery }) {
+  const [peek, setPeek] = useState(PEEK);
+  const [lead, ...rest] = essays;
+  const years = [...new Set(rest.map((essay) => essay.year))];
+  const queries = essays.filter((essay) => essay.query);
+  const asked = queries[queryIndex % queries.length];
 
-  const handleClosePopup = () => {
-    setShowPopup(false);
-    localStorage.setItem('hasSeenSubscribePopup', 'true');
-  };
+  const now = new Date();
+  const hour = now.getHours();
+  const today = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const surprise = () => {
+    window.location.hash = link(essays[Math.floor(Math.random() * essays.length)]);
   };
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: '#1a2b4c',
-      padding: '2rem 1rem',
-      fontFamily: 'system-ui, -apple-system, sans-serif'
-    }}>
-      <div style={{
-        position: 'fixed',
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 50,
-        padding: '2rem 0',
-        background: 'rgba(26, 43, 76, 0.8)',
-        backdropFilter: 'blur(12px)'
-      }}>
-        <div style={{ textAlign: 'center' }}>
-          <h1 style={{
-            fontFamily: 'Georgia, serif',
-            fontSize: '2.5rem',
-            color: 'white',
-            marginBottom: '0.5rem',
-            fontWeight: 400
-          }}>Parsing Queries</h1>
-          <div style={{
-            fontFamily: 'Georgia, serif',
-            color: 'rgba(255, 255, 255, 0.8)',
-            fontSize: '1.25rem',
-            display: 'inline-block',
-            position: 'relative',
-            paddingBottom: '0.5rem'
-          }}>
-            with Issa Mohamed
-            <div style={{
-              position: 'absolute',
-              bottom: 0,
-              left: 0,
-              right: 0,
-              height: '1px',
-              background: 'rgba(255, 255, 255, 0.4)'
-            }}></div>
-          </div>
-          <div style={{ display: 'flex', justifyContent: 'center', gap: '0.5rem', marginTop: '1rem' }}>
-            <a href="https://github.com/issamohamed" target="_blank" rel="noopener noreferrer" style={{ color: 'white', opacity: 0.8, transition: 'opacity 0.2s' }} onMouseOver={e => e.currentTarget.style.opacity = '1'} onMouseOut={e => e.currentTarget.style.opacity = '0.8'}><Github size={20} /></a>
-            <a href="https://www.linkedin.com/in/issa-mohamed-a2b4a4245/" target="_blank" rel="noopener noreferrer" style={{ color: 'white', opacity: 0.8, transition: 'opacity 0.2s' }} onMouseOver={e => e.currentTarget.style.opacity = '1'} onMouseOut={e => e.currentTarget.style.opacity = '0.8'}><Linkedin size={20} /></a>
-            <a href="https://twitter.com/issamohamed23" target="_blank" rel="noopener noreferrer" style={{ color: 'white', opacity: 0.8, transition: 'opacity 0.2s' }} onMouseOver={e => e.currentTarget.style.opacity = '1'} onMouseOut={e => e.currentTarget.style.opacity = '0.8'}><Twitter size={20} /></a>
-            <a href="https://www.facebook.com/profile.php?id=100038231138445" target="_blank" rel="noopener noreferrer" style={{ color: 'white', opacity: 0.8, transition: 'opacity 0.2s' }} onMouseOver={e => e.currentTarget.style.opacity = '1'} onMouseOut={e => e.currentTarget.style.opacity = '0.8'}><Facebook size={20} /></a>
-            <a href="https://open.spotify.com/user/uchiaclan" target="_blank" rel="noopener noreferrer" style={{ color: 'white', opacity: 0.8, transition: 'opacity 0.2s' }} onMouseOver={e => e.currentTarget.style.opacity = '1'} onMouseOut={e => e.currentTarget.style.opacity = '0.8'}><Music size={20} /></a>
-            <a href="https://www.instagram.com/issa101issa/" target="_blank" rel="noopener noreferrer" style={{ color: 'white', opacity: 0.8, transition: 'opacity 0.2s' }} onMouseOver={e => e.currentTarget.style.opacity = '1'} onMouseOut={e => e.currentTarget.style.opacity = '0.8'}><Instagram size={20} /></a>
-          </div>
-        </div>
+    <div className="wrap">
+      <div className="util">
+        <span>{today} · No. {essays.length}</span>
+        <span>
+          Good {hour < 12 ? 'morning' : hour < 18 ? 'afternoon' : 'evening'}, reader &nbsp;·&nbsp;{' '}
+          <button type="button" onClick={surprise}>Surprise me</button> &nbsp;·&nbsp;{' '}
+          <ModeButton light={light} onFlip={onFlip} />
+        </span>
       </div>
 
-      <div style={{ height: '10rem' }}></div>
+      <header>
+        <h1>Parsing Queries</h1>
+        <p className="by">with Issa Mohamed</p>
+      </header>
 
-      <div style={{ maxWidth: '72rem', margin: '0 auto', marginBottom: '4rem', textAlign: 'center' }}>
-        <img src="/images/blog_profile_pic.webp" alt="Picture of the Author: Issa Mohamed" style={{ width: '400px', height: '300px', borderRadius: '1rem', objectFit: 'cover', border: '4px solid rgba(255, 255, 255, 0.3)', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3)' }} />
-      </div>
-
-      <div style={{ maxWidth: '56rem', margin: '0 auto' }}>
-        {articles.map((article, index) => (
-          <article key={index} ref={index === 0 ? firstArticleRef : null} style={{ marginBottom: '4rem' }}>
-            <h2 style={{ fontFamily: 'Georgia, serif', fontSize: 'clamp(3rem, 8vw, 5rem)', color: 'white', textAlign: 'center', marginBottom: '1rem', fontWeight: 400 }}>{article.title}</h2>
-            <div style={{ fontFamily: 'Georgia, serif', textAlign: 'center', color: 'rgba(255, 255, 255, 0.9)', fontSize: '1.25rem', marginBottom: '2rem' }}>{article.date}</div>
-            <div style={articleStyle}>
-              <div style={proseStyle}>
-                {article.paragraphs.map((para, pIndex) => (
-                  <p key={pIndex} style={pIndex < article.paragraphs.length - 1 ? { marginBottom: '1rem' } : {}}>{para}</p>
-                ))}
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-
-      {showBackToTop && (
-        <button onClick={scrollToTop} style={{ position: 'fixed', bottom: '2rem', right: '2rem', width: '48px', height: '48px', borderRadius: '50%', background: 'rgba(255, 255, 255, 0.15)', border: '1px solid rgba(255, 255, 255, 0.3)', backdropFilter: 'blur(12px)', color: 'white', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center', transition: 'all 0.3s ease', zIndex: 60, boxShadow: '0 4px 15px rgba(0, 0, 0, 0.2)' }} onMouseOver={e => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.25)'; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseOut={e => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)'; e.currentTarget.style.transform = 'translateY(0)'; }} aria-label="Back to top">
-          <ChevronUp size={24} />
-        </button>
+      {asked && (
+        <section className="query glass">
+          <span className="kick">Open query</span>
+          <p key={asked.slug} className="disp in">{asked.query}</p>
+          <a className="btn fill" href={link(asked)}>Read my take →</a>
+          <button type="button" className="btn" onClick={onNextQuery}>Ask me another ↻</button>
+        </section>
       )}
 
-      {showPopup && (
-        <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0, 0, 0, 0.6)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: '1rem' }}>
-          <div style={{ background: '#1a2b4c', borderRadius: '1rem', padding: '2rem', maxWidth: '500px', width: '100%', border: '1px solid rgba(255, 255, 255, 0.2)', boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.3)', position: 'relative' }}>
-            <button onClick={handleClosePopup} style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'none', border: 'none', color: 'rgba(255, 255, 255, 0.7)', cursor: 'pointer', padding: '0.25rem', display: 'flex', alignItems: 'center', transition: 'color 0.2s' }} onMouseOver={e => e.currentTarget.style.color = 'white'} onMouseOut={e => e.currentTarget.style.color = 'rgba(255, 255, 255, 0.7)'}>
-              <X size={24} />
-            </button>
-            <h3 style={{ fontFamily: 'Georgia, serif', fontSize: '1.75rem', color: 'white', marginBottom: '1rem', fontWeight: 400 }}>Stay Updated</h3>
-            <p style={{ color: 'rgba(255, 255, 255, 0.9)', lineHeight: '1.6', marginBottom: '1.5rem', fontSize: '1rem' }}>Subscribe to receive timely updates whenever I publish new content.</p>
-            <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap' }}>
-              <a href="https://groups.google.com/g/parsing_queries" target="_blank" rel="noopener noreferrer" style={popupButtonStyle} onMouseOver={e => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.25)'; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseOut={e => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)'; e.currentTarget.style.transform = 'translateY(0)'; }}>Join Google Group</a>
-              <a href="https://substack.com/@issamohamed" target="_blank" rel="noopener noreferrer" style={popupButtonStyle} onMouseOver={e => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.25)'; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseOut={e => { e.currentTarget.style.background = 'rgba(255, 255, 255, 0.15)'; e.currentTarget.style.transform = 'translateY(0)'; }}>Join my Substack</a>
-            </div>
+      <div className="front in">
+        <a className="lead glass" href={link(lead)}>
+          <span className="kick">Latest · No. {lead.number}</span>
+          <h2>{lead.heading}</h2>
+          <p className="dek">{lead.subtitle}</p>
+          <p className="meta">{lead.date} · {lead.minutes} min read</p>
+          <p className="ex">{lead.paragraphs[0]}</p>
+        </a>
+
+        <aside className="me glass">
+          <span className="kick">Who’s asking</span>
+          <img src="/images/blog_profile_pic.webp" alt="Picture of the Author: Issa Mohamed" width="4000" height="2407" />
+          <p className="meta cap">
+            <MapPin />
+            Photo taken in Busan, Korea.
+          </p>
+          <p>Hey, I’m Issa! I write about software, taste, and the small decisions that compound.</p>
+          <Socials />
+        </aside>
+      </div>
+
+      {years.map((year) => (
+        <React.Fragment key={year}>
+          <h2 className="year">{year}</h2>
+          <div className="grid">
+            {rest.filter((essay) => essay.year === year).map((essay) => <Card key={essay.slug} essay={essay} />)}
           </div>
+        </React.Fragment>
+      ))}
+
+      <section className="run glass">
+        <span className="kick">The run so far · {essays.length} essays</span>
+        <div className="dots">
+          {[...essays].reverse().map((essay) => {
+            const show = () => setPeek(`No. ${essay.number}: ${essay.heading} (${essay.date})`);
+            return (
+              <a
+                key={essay.slug}
+                href={link(essay)}
+                aria-label={essay.heading}
+                style={{ height: Math.min(96, 30 + essay.minutes * 12) }}
+                onMouseEnter={show}
+                onFocus={show}
+              />
+            );
+          })}
         </div>
-      )}
+        <p id="peek">{peek}</p>
+      </section>
+
+      <footer>Parsing Queries · Issa Mohamed</footer>
     </div>
+  );
+}
+
+function ProgressBar() {
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setWidth(max > 0 ? (window.scrollY / max) * 100 : 0);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, []);
+  return <div id="bar" style={{ width: `${width}%` }} />;
+}
+
+function Essay({ essay, light, onFlip }) {
+  const index = essays.indexOf(essay);
+  const older = essays[index + 1];
+  const newer = essays[index - 1];
+
+  return (
+    <>
+      <ProgressBar />
+      <nav className="pill glass">
+        <a href="#/">Parsing Queries</a>
+        <span>
+          <a href="#/">← All essays</a> &nbsp;·&nbsp; <ModeButton light={light} onFlip={onFlip} />
+        </span>
+      </nav>
+
+      <div className="top">
+        <span className="kick">No. {essay.number}</span>
+        <h2 className="in">{essay.heading}</h2>
+        <p className="dek">{essay.subtitle}</p>
+        <p className="meta">By Issa Mohamed · {essay.date} · {essay.minutes} min read</p>
+      </div>
+
+      <article className="glass">
+        <div className="body">
+          {essay.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
+        </div>
+      </article>
+
+      <div className="under">
+        <div className="pn">
+          {older ? <Card essay={older} /> : <span />}
+          {newer && <Card essay={newer} />}
+        </div>
+        <p>
+          Disagree? <a href={LINKEDIN} {...external}><u>Tell me why</u></a>.
+        </p>
+        <Socials />
+      </div>
+    </>
+  );
+}
+
+function SubscribePopup() {
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    if (recall('hasSeenSubscribePopup')) return undefined;
+    const timer = setTimeout(() => setOpen(true), 3000);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (!open) return null;
+
+  const close = () => {
+    setOpen(false);
+    remember('hasSeenSubscribePopup', 'true');
+  };
+
+  return (
+    <div className="overlay">
+      <div className="popup glass" role="dialog" aria-labelledby="popup-title">
+        <button type="button" className="close" onClick={close} aria-label="Close">
+          <X size={24} />
+        </button>
+        <h3 id="popup-title">Stay Updated</h3>
+        <p>Subscribe to receive timely updates whenever I publish new content.</p>
+        <a className="btn fill" href={GOOGLE_GROUP} {...external}>Join Google Group</a>
+        <a className="btn" href={SUBSTACK} {...external}>Join my Substack</a>
+      </div>
+    </div>
+  );
+}
+
+export default function BlogPage() {
+  const [hash, setHash] = useState(window.location.hash);
+  // Light is the default; navy only when a reader has chosen it.
+  const [light, setLight] = useState(() => recall('pq-mode') !== 'navy');
+  const [queryIndex, setQueryIndex] = useState(0);
+
+  const essay = essays.find((item) => link(item) === hash);
+
+  useEffect(() => {
+    const onHashChange = () => setHash(window.location.hash);
+    // The highlight on the glass panels follows the pointer.
+    const onPointerMove = (event) => {
+      const panel = event.target.closest?.('.glass');
+      if (!panel) return;
+      const box = panel.getBoundingClientRect();
+      panel.style.setProperty('--mx', `${event.clientX - box.left}px`);
+      panel.style.setProperty('--my', `${event.clientY - box.top}px`);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    window.addEventListener('pointermove', onPointerMove);
+    return () => {
+      window.removeEventListener('hashchange', onHashChange);
+      window.removeEventListener('pointermove', onPointerMove);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    window.scrollTo(0, 0);
+    document.title = essay ? `${essay.heading} - Parsing Queries` : 'Parsing Queries - Issa Mohamed';
+  }, [essay]);
+
+  useLayoutEffect(() => {
+    document.documentElement.classList.toggle('light', light);
+  }, [light]);
+
+  const flip = () => {
+    remember('pq-mode', light ? 'navy' : 'light');
+    setLight(!light);
+  };
+
+  return (
+    <>
+      {essay ? (
+        <Essay key={essay.slug} essay={essay} light={light} onFlip={flip} />
+      ) : (
+        <Home light={light} onFlip={flip} queryIndex={queryIndex} onNextQuery={() => setQueryIndex(queryIndex + 1)} />
+      )}
+      <SubscribePopup />
+    </>
   );
 }
