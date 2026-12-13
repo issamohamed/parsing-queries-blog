@@ -21,7 +21,7 @@ export default {
 Good to know:
 
 - The newest date takes the lead spot. Numbers, year headings and reading times are worked out for you.
-- `query` is optional. Leave the line out and the essay stays out of "Open query".
+- `query` is optional. It appears in "Open query" and is highlighted halfway through the essay. Leave the line out to skip both.
 - The part of the title after the first `: ` is shown as the subtitle.
 - Wrap each paragraph in backticks and end it with a comma, so quotes and apostrophes need no special care.
 - The file name is the essay's link, so don't rename a file once you've shared it.

@@ -191,6 +191,9 @@ function Essay({ essay, light, onFlip }) {
   const index = essays.indexOf(essay);
   const older = essays[index + 1];
   const newer = essays[index - 1];
+  // The essay's question is highlighted halfway through.
+  const middle = Math.ceil(essay.paragraphs.length / 2);
+  const paragraphs = (from, to) => essay.paragraphs.slice(from, to).map((text, i) => <p key={i}>{text}</p>);
 
   return (
     <>
@@ -210,9 +213,9 @@ function Essay({ essay, light, onFlip }) {
       </div>
 
       <article className="glass">
-        <div className="body">
-          {essay.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}
-        </div>
+        <div className="body">{paragraphs(0, middle)}</div>
+        {essay.query && <blockquote>{essay.query}</blockquote>}
+        <div className="body">{paragraphs(middle)}</div>
       </article>
 
       <div className="under">
